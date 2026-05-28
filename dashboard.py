@@ -118,10 +118,10 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 tab1, tab2, tab3, tab4 = st.tabs([
-    "🔴  Q1 · Pekerjaan & Zona Risiko",
-    "🌙  Q2 · Durasi Tidur",
-    "🩺  Q3 · Medis vs Non-Medis",
-    "👥  Q4 · Kelompok Usia",
+    "Q1 · Pekerjaan & Zona Risiko",
+    "Q2 · Durasi Tidur",
+    "Q3 · Medis vs Non-Medis",
+    "Q4 · Kelompok Usia",
 ])
 
 
@@ -140,7 +140,7 @@ with tab1:
 
     st.markdown("""
     <div class="click-hint">
-      🖱️ <b>Klik salah satu lingkaran pekerjaan</b> pada scatter plot untuk melihat
+       <b>Klik salah satu lingkaran pekerjaan</b> pada scatter plot untuk melihat
       distribusi Risk Level-nya di bawah.
     </div>
     """, unsafe_allow_html=True)
@@ -337,7 +337,7 @@ with tab2:
     st.markdown("---")
 
     sleep_val = st.slider(
-        "🕐 Pilih durasi tidur untuk melihat distribusi Risk Level:",
+        "Pilih durasi tidur untuk melihat distribusi Risk Level:",
         min_value=float(df["Sleep Duration"].min()),
         max_value=float(df["Sleep Duration"].max()),
         value=7.0, step=0.1, format="%.1f jam",
@@ -429,7 +429,7 @@ with tab3:
         sel_medic = st.multiselect("🩺 Pilih pekerjaan MEDIS:",
                                    options=MEDIC_OCCS, default=MEDIC_OCCS)
     with col_fr:
-        sel_nonmedic = st.multiselect("💼 Pilih pekerjaan NON-MEDIS:",
+        sel_nonmedic = st.multiselect("Pilih pekerjaan NON-MEDIS:",
                                       options=non_medic_all, default=non_medic_all)
 
     df_med = df[df["Occupation"].isin(sel_medic)]    if sel_medic    else pd.DataFrame(columns=df.columns)
@@ -476,9 +476,9 @@ with tab3:
 
     col_l, col_r = st.columns(2)
     with col_l:
-        st.plotly_chart(build_risk_bar(df_med, "🩺 Tenaga Medis"), use_container_width=True)
+        st.plotly_chart(build_risk_bar(df_med, "Tenaga Medis"), use_container_width=True)
     with col_r:
-        st.plotly_chart(build_risk_bar(df_non, "💼 Non-Medis"), use_container_width=True)
+        st.plotly_chart(build_risk_bar(df_non, "Non-Medis"), use_container_width=True)
 
     all_sel = sel_medic + sel_nonmedic
     if all_sel:
