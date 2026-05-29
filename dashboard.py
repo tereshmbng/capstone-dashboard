@@ -117,12 +117,68 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-tab1, tab2, tab3, tab4 = st.tabs([
-    "Q1 · Pekerjaan & Zona Risiko",
-    "Q2 · Durasi Tidur",
-    "Q3 · Medis vs Non-Medis",
-    "Q4 · Kelompok Usia",
+tab0, tab1, tab2, tab3, tab4 = st.tabs([
+    "📖  Dataset",
+    "🔴  Q1 · Pekerjaan & Zona Risiko",
+    "🌙  Q2 · Durasi Tidur",
+    "🩺  Q3 · Medis vs Non-Medis",
+    "👥  Q4 · Kelompok Usia",
 ])
+
+# ══════════════════════════════════════════════
+# TAB 0 — DATA DICTIONARY
+# ══════════════════════════════════════════════
+with tab0:
+    st.markdown("""
+    <div class="q-card">
+      <div class="q-number">Tentang Dataset</div>
+      <div class="q-text">Sleep Health and Lifestyle Dataset berisi data dari 374 responden
+      yang dikumpulkan untuk memahami hubungan antara kebiasaan tidur, gaya hidup, dan kondisi kesehatan.
+      Berikut penjelasan setiap kolom dalam dataset ini.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    dict_data = [
+        ("🪪", "Person ID",               "Nomor urut unik untuk membedakan setiap responden.",                                                                                        "Angka 1–374"),
+        ("⚧",  "Gender",                  "Jenis kelamin responden.",                                                                                                                 "Male / Female"),
+        ("🎂", "Age",                      "Usia responden saat data dikumpulkan.",                                                                                                    "27–59 tahun"),
+        ("💼", "Occupation",               "Pekerjaan utama responden sehari-hari.",                                                                                                   "Doctor, Nurse, Teacher, Engineer, Lawyer, dll."),
+        ("😴", "Sleep Duration",           "Berapa jam responden tidur setiap harinya. WHO merekomendasikan minimal 7 jam per malam.",                                                 "5,8–8,5 jam"),
+        ("⭐", "Quality of Sleep",         "Seberapa puas responden dengan kualitas tidurnya, dinilai sendiri dengan skala 1–10. Nilai 10 berarti tidur sangat nyenyak.",              "Skala 4–9"),
+        ("🏃", "Physical Activity Level",  "Berapa menit per hari responden berolahraga atau beraktivitas fisik.",                                                                     "30–90 menit/hari"),
+        ("😰", "Stress Level",             "Seberapa stres yang dirasakan responden, dinilai sendiri dengan skala 1–10. Nilai 10 berarti sangat stres.",                               "Skala 3–8"),
+        ("⚖️", "BMI Category",             "Kategori berat badan berdasarkan tinggi dan berat badan. Normal artinya berat badan ideal, Overweight artinya kelebihan berat badan.",    "Normal / Overweight / Obese"),
+        ("🩸", "Blood Pressure",           "Tekanan darah ditulis dalam format Sistolik/Diastolik. Tekanan darah normal sekitar 120/80 mmHg.",                                        "Contoh: 120/80, 140/90"),
+        ("💓", "Heart Rate",               "Detak jantung saat istirahat. Detak jantung normal orang dewasa adalah 60–100 bpm.",                                                      "65–86 bpm"),
+        ("👟", "Daily Steps",              "Rata-rata jumlah langkah kaki per hari. Rekomendasi umum adalah 10.000 langkah/hari.",                                                     "3.000–10.000 langkah"),
+        ("🛌", "Sleep Disorder",           "Gangguan tidur yang didiagnosis secara klinis. Insomnia = sulit tidur; Sleep Apnea = napas terhenti saat tidur.",                          "None / Insomnia / Sleep Apnea"),
+        ("🚦", "Risk Level",               "Tingkat risiko kesehatan tidur yang diturunkan dari kombinasi BMI, gangguan tidur, dan tingkat stres. Ini adalah kolom target analisis.",  "Low Risk / Medium Risk / High Risk"),
+    ]
+
+    for icon, col_name, desc, rang in dict_data:
+        st.markdown(f"""
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 16px;
+                    background:white;border:1px solid #e2eaf2;border-radius:12px;margin-bottom:8px;">
+          <div style="font-size:22px;min-width:32px;text-align:center;margin-top:2px">{icon}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;color:#1a2a3a;font-family:DM Mono,monospace">{col_name}</div>
+            <div style="font-size:13px;color:#334455;margin-top:3px;line-height:1.55">{desc}</div>
+            <div style="font-size:11px;color:#7a9bb5;margin-top:4px">📐 {rang}</div>
+          </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown(f"""
+    <div class="insight-box" style="margin-top:1.25rem">
+      📊 <b>Ringkasan dataset:</b> Total <b>{len(df)} responden</b> ·
+      {df['Gender'].value_counts().get('Male', 0)} laki-laki &
+      {df['Gender'].value_counts().get('Female', 0)} perempuan ·
+      Rentang usia {int(df['Age'].min())}–{int(df['Age'].max())} tahun ·
+      {df['Occupation'].nunique()} jenis pekerjaan ·
+      {(df['Risk Level']=='High Risk').sum()} responden High Risk
+      ({(df['Risk Level']=='High Risk').mean()*100:.1f}%)
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ══════════════════════════════════════════════
@@ -186,9 +242,10 @@ with tab1:
         showarrow=False, font=dict(size=10, color="#c62828"),
         bgcolor="rgba(255,235,235,0.9)", bordercolor="#e53935", borderwidth=1)
     fig_sc.add_annotation(x=65, y=3.5,
-        text="Zona Aman<br>PAL tinggi & Stress rendah",
+        text="  Zona Aman  <br>  PAL tinggi & Stress rendah  ",
         showarrow=False, font=dict(size=10, color="#2e7d32"),
-        bgcolor="rgba(232,245,233,0.9)", bordercolor="#4caf50", borderwidth=1)
+        bgcolor="rgba(232,245,233,0.9)", bordercolor="#4caf50", borderwidth=1,
+        borderpad=8)
 
     for _, row in occ_agg.iterrows():
         fig_sc.add_trace(go.Scatter(
@@ -204,9 +261,10 @@ with tab1:
             name=row["Occupation"],
             hovertemplate=(
                 f"<b>{row['Occupation']}</b><br>"
-                f"n: {row['n']}<br>"
-                f"Avg PAL: {row['avg_PAL']:.1f}<br>"
-                f"Avg Stress: {row['avg_Stress']:.1f}<br>"
+                f"n: jumlah responden dari profesi ini = {row['n']}<br>"
+                f"Avg PAL: rata-rata menit olahraga/hari = {row['avg_PAL']:.1f}<br>"
+                f"Avg Stress: rata-rata tingkat stres (1–10) = {row['avg_Stress']:.1f}<br>"
+                f"─────────────────<br>"
                 f"High Risk: {row['pct_High Risk']:.1f}%<br>"
                 f"Medium Risk: {row['pct_Medium Risk']:.1f}%<br>"
                 f"Low Risk: {row['pct_Low Risk']:.1f}%<extra></extra>"
@@ -235,14 +293,7 @@ with tab1:
             selected_occ = occ_agg.iloc[curve_idx]["Occupation"]
 
     # ── Panel bawah: tampil setelah klik ──
-    if selected_occ is None:
-        st.markdown(
-            '<div style="text-align:center;padding:2rem;color:#7a9bb5;font-size:13px;">'
-            '👆 Klik salah satu titik pada scatter plot di atas untuk melihat detail pekerjaan.'
-            '</div>',
-            unsafe_allow_html=True,
-        )
-    else:
+    if selected_occ is not None:
         occ_row  = occ_agg[occ_agg["Occupation"] == selected_occ].iloc[0]
         is_target = bool(occ_row["target"])
 
@@ -281,12 +332,18 @@ with tab1:
         st.plotly_chart(fig_dist, use_container_width=True)
 
     target_list = occ_agg[occ_agg["target"]]["Occupation"].tolist()
+    non_target_list = occ_agg[~occ_agg["target"]]["Occupation"].tolist()
     st.markdown(f"""
     <div class="insight-box">
-      💡 <b>Insight:</b> Terdapat <b>{len(target_list)} pekerjaan</b> yang masuk zona target
-      (PAL ≤ 45 & Stress ≥ 7): <b>{", ".join(target_list)}</b>.
-      Profesi ini cenderung memiliki proporsi High Risk lebih tinggi.
-      <b>Sales Representative</b> memiliki High Risk 100% dengan PAL terendah (30.0).
+      💡 <b>Insight:</b>
+      Titik <span style="color:#e53935;font-weight:600">merah</span> menandai pekerjaan yang masuk
+      <b>zona target</b> — yaitu profesi dengan rata-rata olahraga ≤ 45 menit/hari <em>dan</em>
+      tingkat stres ≥ 7. Terdapat <b>{len(target_list)} pekerjaan</b> dalam zona ini:
+      <b>{", ".join(target_list)}</b>.
+      Titik <span style="color:#378ADD;font-weight:600">biru</span> ({len(non_target_list)} pekerjaan)
+      berada di luar zona target karena memiliki aktivitas fisik lebih tinggi atau tingkat stres lebih rendah.
+      Profesi zona merah cenderung memiliki proporsi High Risk lebih tinggi —
+      <b>Sales Representative</b> bahkan mencapai High Risk 100% dengan rata-rata olahraga terendah (30 menit/hari).
     </div>
     """, unsafe_allow_html=True)
 
@@ -320,6 +377,8 @@ with tab2:
             name=risk, marker_color=RISK_COLORS[risk],
             boxmean=True, line_width=2,
             line_color=RISK_COLORS[risk],
+            hovertemplate="%{y:.2f} jam<extra></extra>",
+            hoverlabel=dict(namelength=0),
         ))
     fig_box.add_hline(y=7, line_dash="dash", line_color="#e53935", line_width=2,
                       annotation_text="Standar WHO (7 jam)",
