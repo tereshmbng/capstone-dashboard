@@ -184,7 +184,7 @@ with tab1:
     st.markdown("""
     <div class="q-card">
       <div class="q-number">Pertanyaan 1</div>
-      <div class="q-text">Pekerjaan apa yang memiliki rata-rata Physical Activity Level ≤ 45
+      <div class="q-text">Pekerjaan apa yang memiliki rata-rata Physical Activity Level (PAL) ≤ 45
       <em>sekaligus</em> Stress Level ≥ 7, dan berapa persen individu pada profesi tersebut
       yang tergolong High Risk?</div>
     </div>
