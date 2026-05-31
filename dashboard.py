@@ -139,19 +139,15 @@ with tab0:
     """, unsafe_allow_html=True)
 
     dict_data = [
-        ("🪪", "Person ID",               "Nomor urut unik untuk membedakan setiap responden.",                                                                                        "Angka 1–374"),
         ("⚧",  "Gender",                  "Jenis kelamin responden.",                                                                                                                 "Male / Female"),
         ("🎂", "Age",                      "Usia responden saat data dikumpulkan.",                                                                                                    "27–59 tahun"),
         ("💼", "Occupation",               "Pekerjaan utama responden sehari-hari.",                                                                                                   "Doctor, Nurse, Teacher, Engineer, Lawyer, dll."),
         ("😴", "Sleep Duration",           "Berapa jam responden tidur setiap harinya. WHO merekomendasikan minimal 7 jam per malam.",                                                 "5,8–8,5 jam"),
-        ("⭐", "Quality of Sleep",         "Seberapa puas responden dengan kualitas tidurnya, dinilai sendiri dengan skala 1–10. Nilai 10 berarti tidur sangat nyenyak.",              "Skala 4–9"),
         ("🏃", "Physical Activity Level",  "Berapa menit per hari responden berolahraga atau beraktivitas fisik.",                                                                     "30–90 menit/hari"),
         ("😰", "Stress Level",             "Seberapa stres yang dirasakan responden, dinilai sendiri dengan skala 1–10. Nilai 10 berarti sangat stres.",                               "Skala 3–8"),
         ("⚖️", "BMI Category",             "Kategori berat badan berdasarkan tinggi dan berat badan. Normal artinya berat badan ideal, Overweight artinya kelebihan berat badan.",    "Normal / Overweight / Obese"),
-        ("🩸", "Blood Pressure",           "Tekanan darah ditulis dalam format Sistolik/Diastolik. Tekanan darah normal sekitar 120/80 mmHg.",                                        "Contoh: 120/80, 140/90"),
         ("💓", "Heart Rate",               "Detak jantung saat istirahat. Detak jantung normal orang dewasa adalah 60–100 bpm.",                                                      "65–86 bpm"),
         ("👟", "Daily Steps",              "Rata-rata jumlah langkah kaki per hari. Rekomendasi umum adalah 10.000 langkah/hari.",                                                     "3.000–10.000 langkah"),
-        ("🛌", "Sleep Disorder",           "Gangguan tidur yang didiagnosis secara klinis. Insomnia = sulit tidur; Sleep Apnea = napas terhenti saat tidur.",                          "None / Insomnia / Sleep Apnea"),
         ("🚦", "Risk Level",               "Tingkat risiko kesehatan tidur yang diturunkan dari kombinasi BMI, gangguan tidur, dan tingkat stres. Ini adalah kolom target analisis.",  "Low Risk / Medium Risk / High Risk"),
     ]
 
